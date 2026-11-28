@@ -25,7 +25,12 @@ struct ShipKitDemoApp: App {
             options.telemetry = .on
         }
         ShipKit.config.feedback.shakeToReport = true
-        ShipKit.theme.primaryColor = .indigo
+        // SHIPKIT_TINT=0E2B23 tries a fixed brand colour instead, to see how it reads in light and dark mode.
+        if let hex = environment["SHIPKIT_TINT"].nonEmpty.flatMap({ UInt32($0, radix: 16) }) {
+            ShipKit.theme.primaryColor = Color(.sRGB, red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255, opacity: 1)
+        } else {
+            ShipKit.theme.primaryColor = .indigo
+        }
     }
 
     var body: some Scene {

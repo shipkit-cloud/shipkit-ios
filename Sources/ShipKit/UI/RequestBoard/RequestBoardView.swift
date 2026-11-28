@@ -172,10 +172,10 @@ struct VoteButton: View {
                     .monospacedDigit()
             }
             .frame(width: 48, height: 52)
-            .foregroundStyle(voted ? Color.white : ShipKit.theme.primaryColor)
+            .foregroundStyle(voted ? Color.white : ShipKitThemeTint.color)
             .background(
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(voted ? ShipKit.theme.primaryColor : ShipKit.theme.primaryColor.opacity(0.12))
+                    .fill(voted ? ShipKitThemeTint.fill : ShipKitThemeTint.color.opacity(0.12))
             )
         }
         .buttonStyle(.plain)
@@ -248,7 +248,7 @@ struct RequestDetailView: View {
                             HStack {
                                 StatusChip(
                                     text: request.status == .pending ? L("requests.pending") : request.status.title,
-                                    color: request.status == .done ? .green : ShipKit.theme.primaryColor
+                                    color: request.status == .done ? .green : ShipKitThemeTint.color
                                 )
                                 if let version = request.linkedVersion {
                                     StatusChip(text: L("requests.linkedVersion", version), color: .green)
@@ -276,7 +276,7 @@ struct RequestDetailView: View {
                             Text(comment.authorName ?? L(comment.author == .developer ? "inbox.developer" : "requests.comment.user"))
                                 .font(.caption.weight(.semibold))
                             if comment.author == .developer {
-                                StatusChip(text: L("requests.comment.team"), color: ShipKit.theme.primaryColor)
+                                StatusChip(text: L("requests.comment.team"), color: ShipKitThemeTint.color)
                             }
                             Spacer()
                             Text(Formatting.relative(comment.createdAt))

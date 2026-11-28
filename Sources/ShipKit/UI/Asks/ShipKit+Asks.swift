@@ -154,7 +154,7 @@ struct AskSheet: View {
         VStack(spacing: 14) {
             Image(systemName: ask.kind == .feedback ? "bubble.left.and.text.bubble.right" : "questionmark.bubble")
                 .font(.system(size: 40))
-                .foregroundStyle(ShipKit.theme.primaryColor)
+                .foregroundStyle(ShipKitThemeTint.color)
                 .padding(.top, 8)
                 .accessibilityHidden(true)
             Text(ask.title ?? L("ask.invite.title"))
@@ -172,7 +172,7 @@ struct AskSheet: View {
             .buttonStyle(PrimaryButtonStyle())
             Button(L("ask.invite.decline")) { dismiss() }
                 .buttonStyle(.plain)
-                .foregroundStyle(ShipKit.theme.primaryColor)
+                .foregroundStyle(ShipKitThemeTint.color)
                 .padding(.vertical, 6)
         }
         .padding(24)

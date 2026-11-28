@@ -34,7 +34,7 @@ https://github.com/shipkit-cloud/shipkit-ios.git
 In Xcode: **File > Add Package Dependencies…**, paste the URL, and add the `ShipKit` library to your app target. In `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/shipkit-cloud/shipkit-ios.git", from: "1.5.0")
+.package(url: "https://github.com/shipkit-cloud/shipkit-ios.git", from: "1.5.1")
 // ...
 .product(name: "ShipKit", package: "shipkit-ios")
 ```
@@ -175,7 +175,7 @@ ShipKit.RequestBoardView()
 ShipKit.RatingRow(feature: "new_editor")   // static thumbs up / down, shows the existing score
 ```
 
-The standard feedback form has a category (bug, idea, question, praise), an optional 1–5 star rating, the message, an optional email and screenshots. Screenshots come from the photo library or from the screen the user came from. Users can black out regions before sending. The form lists exactly which device context is attached. Feedback sent while offline is saved to disk and sent on the next successful refresh.
+The standard feedback form has a category (bug, idea, question, praise), the message, an optional email and screenshots. Screenshots come from the photo library or from the screen the user came from. Users can black out regions before sending. The form lists exactly which device context is attached. Feedback sent while offline is saved to disk and sent on the next successful refresh.
 
 You can also design the form in the dashboard (*Feedback inbox → Form*): pick and order the fields (star ratings, short and long text, single choice, email, category, screenshots), mark each as required or optional, and write labels in any language. After you publish, `FeedbackView` and everything that opens it show that form, with no code change. Without a published form, offline before the first snapshot, or on SDK versions before 1.3, the standard form is shown. Answers appear on the thread in the dashboard.
 
@@ -202,9 +202,13 @@ To open the same form from your own button or menu, call `ShipKit.presentFeedbac
 ShipKit.theme.primaryColor = .indigo
 ShipKit.theme.cornerRadius = 16
 ShipKit.config.feedback.attachScreenshot = false   // also hides a dashboard form's screenshot field
-ShipKit.config.feedback.showsRating = false        // standard form only; a dashboard form decides itself
+ShipKit.config.feedback.showsRating = true         // adds 1–5 stars to the standard form (off by default)
 ShipKit.config.strings["feedback.title"] = "Contact us"   // any key from Localizable.strings
 ```
+
+ShipKit's screens follow the system's light and dark appearance, whatever your own screens do. A fixed `primaryColor` that would be hard to see there, such as a dark brand colour in dark mode, is shown lighter or darker with the same hue (since 1.5.1). System colours and the default, your app's accent colour, are never changed. To pick both colours yourself, pass an asset colour with a dark variant; to use one colour exactly as given, set `ShipKit.theme.adjustsPrimaryColorForContrast = false`.
+
+The standard form has no star rating unless you turn it on: stars say little on a bug report or a question. To learn how people rate the app, ask a 1–5 star question as a campaign and count it as the app rating, or add `ShipKit.RatingRow(feature:)` next to a feature.
 
 Built-in strings are localized in English, German, Spanish, French, Italian, Japanese, Korean, Dutch, Polish, Brazilian Portuguese and Simplified Chinese.
 

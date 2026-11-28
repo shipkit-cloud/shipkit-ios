@@ -75,7 +75,7 @@ private struct ThreadRow: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: thread.category.symbol)
                 .font(.title3)
-                .foregroundStyle(ShipKit.theme.primaryColor)
+                .foregroundStyle(ShipKitThemeTint.color)
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
@@ -232,7 +232,7 @@ private struct MessageBubble: View {
                         .foregroundStyle(isUser ? ShipKit.theme.userBubbleTextColor : Color.primary)
                         .background(
                             RoundedRectangle(cornerRadius: 18, style: .continuous)
-                                .fill(isUser ? ShipKit.theme.primaryColor : ShipKit.theme.developerBubbleColor)
+                                .fill(isUser ? ShipKitThemeTint.fill : ShipKit.theme.developerBubbleColor)
                         )
                         .textSelection(.enabled)
                 }

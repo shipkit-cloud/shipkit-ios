@@ -41,8 +41,10 @@ final class FeedbackFormTests: XCTestCase {
 
     func testStandardFormFollowsConfig() {
         var config = ShipKitConfig.Feedback()
-        XCTAssertEqual(FeedbackForm.standard(config).fields.map(\.id), ["category", "rating", "message", "screenshots", "email"])
+        XCTAssertEqual(FeedbackForm.standard(config).fields.map(\.id), ["category", "message", "screenshots", "email"], "no stars unless asked for")
         XCTAssertFalse(FeedbackForm.standard(config).isCustom)
+        config.showsRating = true
+        XCTAssertEqual(FeedbackForm.standard(config).fields.map(\.id), ["category", "rating", "message", "screenshots", "email"])
         config.showsRating = false
         config.asksForEmail = false
         config.attachScreenshot = false

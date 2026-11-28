@@ -46,7 +46,14 @@ final class ShipKitModel: ObservableObject {
 }
 
 public struct ShipKitTheme: Sendable {
+    /// Tint of ShipKit's screens. The default follows your app's accent colour.
+    ///
+    /// ShipKit's screens follow the system appearance. A fixed colour that would be hard to see
+    /// there (a dark brand colour in dark mode, a very pale one in light mode) is shown lighter or
+    /// darker, keeping its hue. To choose both yourself, pass an asset colour with a dark variant.
     public var primaryColor: Color = .accentColor
+    /// Set to `false` to use `primaryColor` exactly as given in both appearances.
+    public var adjustsPrimaryColorForContrast = true
     public var badgeColor: Color = .red
     public var developerBubbleColor: Color = Color.skSecondaryBackground
     public var userBubbleTextColor: Color = .white
@@ -63,9 +70,10 @@ public struct ShipKitConfig: Sendable {
         /// Allows attaching screenshots (photo library and current screen). When off, a custom form's
         /// screenshot field is hidden too.
         public var attachScreenshot = true
-        /// Shows the optional star rating in the standard feedback form. A form designed in the
-        /// dashboard decides this itself.
-        public var showsRating = true
+        /// Adds an optional 1–5 star rating to the standard feedback form. Off by default: stars
+        /// say little on a bug report or a question. A form designed in the dashboard decides this
+        /// itself, and a 1–5 star campaign question can be counted as the app rating instead.
+        public var showsRating = false
         /// Shows the optional email field in the standard feedback form. A form designed in the
         /// dashboard decides this itself.
         public var asksForEmail = true

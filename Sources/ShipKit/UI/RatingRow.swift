@@ -39,7 +39,7 @@ extension ShipKit {
             } label: {
                 Image(systemName: up ? (selected ? "hand.thumbsup.fill" : "hand.thumbsup") : (selected ? "hand.thumbsdown.fill" : "hand.thumbsdown"))
                     .font(.title3)
-                    .foregroundStyle(selected ? ShipKit.theme.primaryColor : Color.secondary)
+                    .foregroundStyle(selected ? ShipKitThemeTint.color : Color.secondary)
                     .frame(width: 36, height: 36)
                     .symbolEffectIfAvailable(value: selected)
             }

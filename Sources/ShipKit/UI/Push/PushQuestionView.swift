@@ -261,10 +261,10 @@ struct PushQuestionSheet: View {
                 .font(.headline)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
-                .foregroundStyle(selected ? Color.white : ShipKit.theme.primaryColor)
+                .foregroundStyle(selected ? Color.white : ShipKitThemeTint.color)
                 .background(
                     RoundedRectangle(cornerRadius: ShipKit.theme.cornerRadius, style: .continuous)
-                        .fill(selected ? ShipKit.theme.primaryColor : ShipKit.theme.primaryColor.opacity(0.12))
+                        .fill(selected ? ShipKitThemeTint.fill : ShipKitThemeTint.color.opacity(0.12))
                 )
         }
         .buttonStyle(.plain)
@@ -306,7 +306,7 @@ struct PushQuestionSheet: View {
                         if choice == option {
                             Image(systemName: "checkmark")
                                 .font(.body.weight(.semibold))
-                                .foregroundStyle(ShipKit.theme.primaryColor)
+                                .foregroundStyle(ShipKitThemeTint.color)
                         }
                     }
                     .contentShape(Rectangle())
@@ -341,7 +341,7 @@ struct PushQuestionSheet: View {
             Spacer()
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 60))
-                .foregroundStyle(ShipKit.theme.primaryColor)
+                .foregroundStyle(ShipKitThemeTint.color)
             Text(L("feedback.sent.title"))
                 .font(.title2.bold())
             Text(L("question.sent.message"))

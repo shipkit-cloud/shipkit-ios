@@ -19,7 +19,7 @@ extension ShipKit {
                 VStack(spacing: 18) {
                     Image(systemName: isBlocked ? "exclamationmark.octagon" : "arrow.down.app")
                         .font(.system(size: 64, weight: .regular))
-                        .foregroundStyle(ShipKit.theme.primaryColor)
+                        .foregroundStyle(ShipKitThemeTint.color)
                         .accessibilityHidden(true)
                     Text(info.title ?? L(isBlocked ? "update.blocked.title" : "update.required.title"))
                         .font(.title.bold())
@@ -82,7 +82,7 @@ extension ShipKit {
                 VStack(spacing: 18) {
                     Image(systemName: "sparkles")
                         .font(.system(size: 48))
-                        .foregroundStyle(ShipKit.theme.primaryColor)
+                        .foregroundStyle(ShipKitThemeTint.color)
                         .padding(.top, 32)
                         .accessibilityHidden(true)
                     Text(info.title ?? L("update.recommended.title"))
@@ -150,7 +150,7 @@ extension ShipKit {
                 Spacer()
                 Image(systemName: "wrench.and.screwdriver")
                     .font(.system(size: 60))
-                    .foregroundStyle(ShipKit.theme.primaryColor)
+                    .foregroundStyle(ShipKitThemeTint.color)
                     .accessibilityHidden(true)
                 Text(info.title ?? L("maintenance.title"))
                     .font(.title.bold())
@@ -199,7 +199,7 @@ extension ShipKit {
                 Spacer()
                 Image(systemName: "wifi.exclamationmark")
                     .font(.system(size: 60))
-                    .foregroundStyle(ShipKit.theme.primaryColor)
+                    .foregroundStyle(ShipKitThemeTint.color)
                     .accessibilityHidden(true)
                 Text(L("checkRequired.title"))
                     .font(.title.bold())
@@ -257,7 +257,7 @@ extension ShipKit {
                     ForEach(Array(items.enumerated()), id: \.offset) { _, item in
                         HStack(alignment: .firstTextBaseline, spacing: 14) {
                             Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(ShipKit.theme.primaryColor)
+                                .foregroundStyle(ShipKitThemeTint.color)
                                 .accessibilityHidden(true)
                             Text(item)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -291,7 +291,7 @@ struct PersonalNotes: View {
                         Text(line).fixedSize(horizontal: false, vertical: true)
                     } icon: {
                         Image(systemName: "checkmark.seal.fill")
-                            .foregroundStyle(ShipKit.theme.primaryColor)
+                            .foregroundStyle(ShipKitThemeTint.color)
                     }
                     .font(.subheadline)
                 }
@@ -300,7 +300,7 @@ struct PersonalNotes: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: ShipKit.theme.cornerRadius, style: .continuous)
-                    .fill(ShipKit.theme.primaryColor.opacity(0.1))
+                    .fill(ShipKitThemeTint.color.opacity(0.1))
             )
         }
     }

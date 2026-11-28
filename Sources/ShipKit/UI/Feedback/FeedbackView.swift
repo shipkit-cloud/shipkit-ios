@@ -192,11 +192,40 @@ extension ShipKit {
             switch field.kind {
             case .category:
                 Section {
+                    #if os(iOS)
+                    // A menu picker in a form shows the chosen item's icon and text as its value, in
+                    // the tint colour. This row shows the text only, like the rows around it.
+                    HStack(spacing: 8) {
+                        Text(title(field))
+                        Menu {
+                            Picker(title(field), selection: $category) {
+                                ForEach(FeedbackCategory.allCases) { category in
+                                    Label(category.title, systemImage: category.symbol).tag(category)
+                                }
+                            }
+                            .pickerStyle(.inline)
+                            .labelsHidden()
+                        } label: {
+                            HStack(spacing: 4) {
+                                Text(category.title)
+                                Image(systemName: "chevron.up.chevron.down")
+                                    .font(.caption.weight(.medium))
+                            }
+                            .foregroundStyle(Color.secondary)
+                            // Everything to the right of the title opens the menu.
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                            .contentShape(Rectangle())
+                        }
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityValue(category.title)
+                    #else
                     Picker(title(field), selection: $category) {
                         ForEach(FeedbackCategory.allCases) { category in
                             Label(category.title, systemImage: category.symbol).tag(category)
                         }
                     }
+                    #endif
                 } footer: {
                     footer(field)
                 }
@@ -251,7 +280,7 @@ extension ShipKit {
                                 if selected {
                                     Image(systemName: "checkmark")
                                         .font(.body.weight(.semibold))
-                                        .foregroundStyle(ShipKit.theme.primaryColor)
+                                        .foregroundStyle(ShipKitThemeTint.color)
                                 }
                             }
                             .contentShape(Rectangle())
@@ -398,7 +427,7 @@ extension ShipKit {
                 Spacer()
                 Image(systemName: phase == .queued ? "tray.and.arrow.up" : "checkmark.circle.fill")
                     .font(.system(size: 60))
-                    .foregroundStyle(ShipKit.theme.primaryColor)
+                    .foregroundStyle(ShipKitThemeTint.color)
                 Text(form.thanksTitle ?? L("feedback.sent.title"))
                     .font(.title2.bold())
                     .multilineTextAlignment(.center)

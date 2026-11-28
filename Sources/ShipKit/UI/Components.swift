@@ -4,7 +4,7 @@ import UIKit
 #endif
 
 struct PrimaryButtonStyle: ButtonStyle {
-    @MainActor var color: Color { ShipKit.theme.primaryColor }
+    @MainActor var color: Color { ShipKitThemeTint.fill }
 
     func makeBody(configuration: Configuration) -> some View {
         #if os(tvOS)
@@ -177,18 +177,6 @@ enum Formatting {
     static func dateTime(_ date: Date) -> String {
         date.formatted(date: .abbreviated, time: .shortened)
     }
-}
-
-extension View {
-    @ViewBuilder
-    func shipKitTint() -> some View {
-        tint(ShipKitThemeTint.color)
-    }
-}
-
-@MainActor
-enum ShipKitThemeTint {
-    static var color: Color { ShipKit.theme.primaryColor }
 }
 
 @MainActor
